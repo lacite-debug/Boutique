@@ -1,72 +1,105 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boutique</title>
-    <style>
-        .carousel { max-width: 400px; margin: auto; text-align: center; font-family: sans-serif; }
-        .slide-container { position: relative; overflow: hidden; border: 1px solid #ddd; padding: 40px; border-radius: 8px; }
-        .slide { display: none; }
-        .slide.active { display: block; }
-        button { position: absolute; top: 50%; transform: translateY(-50%); background: #333; color: white; border: none; padding: 10px; cursor: pointer; }
-        .prev { left: 10px; }
-        .next { right: 10px; }
-        .order-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background-color: #25d366; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff; color: #111111; }
+
+  header { background: #111111; color: #ffffff; text-align: center; padding: 22px 15px; border-bottom: 4px solid #e63946; }
+  header h1 { font-size: 28px; letter-spacing: 2px; }
+  header h1 span { color: #e63946; }
+  header p { color: #bbbbbb; margin-top: 6px; font-size: 14px; }
+
+  .hero { background: #1d4ed8; color: #fff; text-align: center; padding: 35px 15px; }
+  .hero h2 { font-size: 24px; margin-bottom: 8px; }
+  .hero p { color: #dbeafe; }
+
+  .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
+  .container h3 { color: #1d4ed8; margin-bottom: 18px; font-size: 22px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+  .card { background: #f3f4f6; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform .2s; }
+  .card:hover { transform: translateY(-5px); }
+  .visual { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 70px; }
+  .noir { background: #111111; }
+  .blanc { background: #e5e7eb; }
+  .bleu { background: #1d4ed8; }
+  .info { padding: 18px; text-align: center; }
+  .info h4 { font-size: 18px; margin-bottom: 6px; }
+  .info .desc { color: #6b7280; font-size: 14px; margin-bottom: 10px; }
+  .prix { color: #e63946; font-size: 22px; font-weight: bold; margin-bottom: 14px; }
+
+  .btn { display: block; background: #e63946; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .btn:hover { background: #c1121f; }
+
+  footer { background: #111111; color: #9ca3af; text-align: center; padding: 20px; margin-top: 40px; font-size: 14px; }
+</style>
 </head>
 <body>
 
-    <div class="carousel">
-        <div class="slide-container">
-            <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
-            
-            <div class="slide active" data-name="T-shirt Noir" data-price="15 €">
-                <h3>T-shirt Noir</h3>
-                <p>Modèle classique - 15 €</p>
-                <a class="order-btn" href="#" onclick="orderOnWhatsApp(this)">Commander sur WhatsApp</a>
-            </div>
-            
-            <div class="slide" data-name="T-shirt Blanc" data-price="18 €">
-                <h3>T-shirt Blanc</h3>
-                <p>Édition limitée - 18 €</p>
-                <a class="order-btn" href="#" onclick="orderOnWhatsApp(this)">Commander sur WhatsApp</a>
-            </div>
-            
-            <div class="slide" data-name="T-shirt Bleu" data-price="20 €">
-                <h3>T-shirt Bleu</h3>
-                <p>Coton bio - 20 €</p>
-                <a class="order-btn" href="#" onclick="orderOnWhatsApp(this)">Commander sur WhatsApp</a>
-            </div>
+<header>
+  <h1>MA <span>BOUTIQUE</span></h1>
+  <p>Livraison à Douala et partout au Cameroun</p>
+</header>
 
-            <button class="next" onclick="moveSlide(1)">&#10095;</button>
-        </div>
+<div class="hero">
+  <h2>Nouvelle collection de T-shirts</h2>
+  <p>Commande en un clic sur WhatsApp</p>
+</div>
+
+<div class="container">
+  <h3>Nos produits</h3>
+  <div class="grid">
+
+    <div class="card" data-name="T-shirt Noir" data-price="5 000 FCFA">
+      <div class="visual noir">👕</div>
+      <div class="info">
+        <h4>T-shirt Noir</h4>
+        <p class="desc">Modèle classique</p>
+        <p class="prix">5 000 FCFA</p>
+        <a class="btn" onclick="commander(this)">Commander sur WhatsApp</a>
+      </div>
     </div>
 
-    <script>
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
+    <div class="card" data-name="T-shirt Blanc" data-price="6 000 FCFA">
+      <div class="visual blanc">👕</div>
+      <div class="info">
+        <h4>T-shirt Blanc</h4>
+        <p class="desc">Édition limitée</p>
+        <p class="prix">6 000 FCFA</p>
+        <a class="btn" onclick="commander(this)">Commander sur WhatsApp</a>
+      </div>
+    </div>
 
-        function showSlide(index) {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (index + slides.length) % slides.length;
-            slides[currentSlide].classList.add('active');
-        }
+    <div class="card" data-name="T-shirt Bleu" data-price="7 000 FCFA">
+      <div class="visual bleu">👕</div>
+      <div class="info">
+        <h4>T-shirt Bleu</h4>
+        <p class="desc">Coton bio</p>
+        <p class="prix">7 000 FCFA</p>
+        <a class="btn" onclick="commander(this)">Commander sur WhatsApp</a>
+      </div>
+    </div>
 
-        function moveSlide(direction) {
-            showSlide(currentSlide + direction);
-        }
+  </div>
+</div>
 
-        function orderOnWhatsApp(element) {
-            const slide = element.closest('.slide');
-            const name = slide.getAttribute('data-name');
-            const price = slide.getAttribute('data-price');
-            const phone = "237676641034";
-            const message = `Bonjour, je souhaite commander le ${name} à ${price}.`;
-            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
-        }
-    </script>
+<footer>© 2026 Ma Boutique - Douala, Cameroun</footer>
+
+<script>
+  function commander(el) {
+    var carte = el.closest('.card');
+    var nom = carte.getAttribute('data-name');
+    var prix = carte.getAttribute('data-price');
+    var tel = '237676641034';
+    var msg = 'Bonjour, je souhaite commander le ' + nom + ' à ' + prix + '.';
+    window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+</script>
 
 </body>
 </html>
