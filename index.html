@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique</title>
+    <style>
+        .carousel { max-width: 400px; margin: auto; text-align: center; font-family: sans-serif; }
+        .slide-container { position: relative; overflow: hidden; border: 1px solid #ddd; padding: 40px; border-radius: 8px; }
+        .slide { display: none; }
+        .slide.active { display: block; }
+        button { position: absolute; top: 50%; transform: translateY(-50%); background: #333; color: white; border: none; padding: 10px; cursor: pointer; }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+        .order-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background-color: #25d366; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="carousel">
+        <div class="slide-container">
+            <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+            
+            <div class="slide active" data-name="T-shirt Noir" data-price="15 €">
+                <h3>T-shirt Noir</h3>
+                <p>Modèle classique - 15 €</p>
+                <a class="order-btn" href="#" onclick="orderOnWhatsApp(this)">Commander sur WhatsApp</a>
+            </div>
+            
+            <div class="slide" data-name="T-shirt Blanc" data-price="18 €">
+                <h3>T-shirt Blanc</h3>
+                <p>Édition limitée - 18 €</p>
+                <a class="order-btn" href="#" onclick="orderOnWhatsApp(this)">Commander sur WhatsApp</a>
+            </div>
+            
+            <div class="slide" data-name="T-shirt Bleu" data-price="20 €">
+                <h3>T-shirt Bleu</h3>
+                <p>Coton bio - 20 €</p>
+                <a class="order-btn" href="#" onclick="orderOnWhatsApp(this)">Commander sur WhatsApp</a>
+            </div>
+
+            <button class="next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function moveSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        function orderOnWhatsApp(element) {
+            const slide = element.closest('.slide');
+            const name = slide.getAttribute('data-name');
+            const price = slide.getAttribute('data-price');
+            const phone = "237676641034";
+            const message = `Bonjour, je souhaite commander le ${name} à ${price}.`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
